@@ -235,7 +235,7 @@ class CalendarDialog extends LitElement {
           <material-icon class="next" @click=${this._nextYear}>arrow_right</material-icon>
           <material-icon class="next" @click=${this._nextMonth}>chevron_right</material-icon>
             ${guard([weekdays],() => weekdays.map(day => html`<div class="wd">${day}</div>`))}
-            ${guard([this.dayGuard, this.month],() => this.weeks.map(week => week.map(day => html`
+            ${guard([this.dayGuard, this.month, this.year],() => this.weeks.map(week => week.map(day => html`
               <div class="day ${classMap({
                   inmonth: day.inMonth, 
                   selected:  day.date === this.dayGuard,
