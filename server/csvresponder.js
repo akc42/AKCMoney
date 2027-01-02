@@ -17,7 +17,7 @@
     You should have received a copy of the GNU General Public License
     along with AKCMoney.  If not, see <http://www.gnu.org/licenses/>.
 */
-import contentDisposition from 'content-disposition';
+import {create} from 'content-disposition';
 
 
 export default class CSVResponder {
@@ -52,7 +52,7 @@ export default class CSVResponder {
       this._setName = true;
       this.response.setHeader(
         'Content-Disposition', 
-        contentDisposition(`${ name.replace(' ', '_') }.csv`)
+        create(`${ name.replace(' ', '_') }.csv`)
       )
       
     }
