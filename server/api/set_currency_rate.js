@@ -35,6 +35,6 @@ export default async function(user, params, responder) {
       logger(`Version Error Disk:${version}, Param:${params.version}`);
       responder.addSection('status', `Version Error Disk:${version}, Param:${params.version}`);
     }
-  })()
+  })
   
 };
