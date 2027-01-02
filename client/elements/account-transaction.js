@@ -578,10 +578,12 @@ class AccountTransaction extends LitElement {
             <div class="balance">${cleared ? '0.00' : (this.cumulative / 100).toFixed(2)}</div>
             <button class="cancel" @click=${this._cancel}><material-icon>backspace</material-icon><span>Cancel</span></button>
             <button class="save" type="submit" @click=${this._save}><material-icon>save</material-icon><span>Save and Close</span></button>
-            <button class="move" type="submit" @click=${this._move}>
-              <material-icon>arrow_forward</material-icon>
-              <span>Move To ${this.account === this.src ? 'Dst' : 'Src'}</span>
-            </button>
+            ${(this.account === this.src ? this.dst : this.src) ? html`
+              <button class="move" type="submit" @click=${this._move}>
+                <material-icon>arrow_forward</material-icon>
+                <span>Move To ${this.account === this.src ? 'Dst' : 'Src'}</span>
+              </button>
+            `:''}
             <button class="delete" 
               @click=${this._delete} 
               @delete-reply=${this._deleteConfirm}><material-icon>delete_forever</material-icon><span>Delete</span></button>
